@@ -138,6 +138,13 @@ describe('matchTMDB', () => {
     expect(tmdb.tmdbId).toBe(2)
   })
 
+  it('should keep a previous match when no lookup candidate matches', async () => {
+    vi.spyOn(radarr, 'getTmdb').mockResolvedValue([insideOut])
+    vi.spyOn(radarr, 'tmdbLookup').mockResolvedValue([insideOut])
+    const tmdb = await createJob().matchTMDB(scMovie, { tmdbId: 1, searchQuery: 0 } as ITmdb)
+    expect(tmdb.tmdbId).toBe(1)
+  })
+
   it('should flag the movie as unfound when no candidate matches', async () => {
     vi.spyOn(radarr, 'tmdbLookup').mockResolvedValue([insideOut])
     vi.spyOn(Movie, 'findOneAndUpdate').mockResolvedValue(null)
