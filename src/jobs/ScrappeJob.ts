@@ -172,11 +172,13 @@ export class ScrappeJob {
         return tmdbSchemaFormat.parse({ ...tmdb, searchQuery })
       }
 
-      let match = existing?.tmdbId ? pickMatch(movie, await radarr.getTmdb(existing.tmdbId)) : undefined
+      const previous = existing?.tmdbId ? await radarr.getTmdb(existing.tmdbId) : []
+      let match = pickMatch(movie, previous)
       for (const term of lookupTerms(movie)) {
         if (match) break
         match = pickMatch(movie, await radarr.tmdbLookup(term))
       }
+      match ||= previous[0]
 
       if (!match) {
         await this.handleUnfound(movie)

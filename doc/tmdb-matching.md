@@ -8,7 +8,8 @@ Each Senscritique movie is matched to a TMDB movie through Radarr's lookup (`src
 2. The previous automatic match (`tmdb.tmdbId`) is re-checked with the rules below, so old wrong matches get replaced.
 3. Radarr lookups, stopping at the first one that yields an acceptable candidate:
    `original title + release year`, `original title + production year`, `title + release year`, `title`.
-4. Nothing acceptable: the movie is flagged `opsDatas.unfound` and can be fixed by hand from the "Introuvables" filter.
+4. Nothing acceptable but a previous automatic match exists: the previous match is kept, so a rescrape never loses a match.
+5. Nothing acceptable and no previous match: the movie is flagged `opsDatas.unfound` and can be fixed by hand from the "Introuvables" filter.
 
 ## Acceptable candidate
 
