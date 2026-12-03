@@ -5,7 +5,7 @@ import express, { json, urlencoded } from 'express'
 import helmet from 'helmet'
 import { Server } from 'http'
 import { MainJob } from './jobs/MainJob.js'
-import { SensCritiqueJob } from './jobs/SensCritiqueJob.js'
+import { SCJob } from './jobs/SCJob.js'
 import { limiter } from './middlewares/limiter.js'
 import { logger } from './middlewares/logger.js'
 import { router } from './router.js'
@@ -22,7 +22,7 @@ export class App {
       await this.initDb(dbUri)
       const server = await this.startServer()
       void new MainJob().run()
-      if (settings.senscritique.sync) void new SensCritiqueJob().run()
+      if (settings.sc.sync) void new SCJob().run()
       process.on('SIGTERM', this.exit.bind(this, server))
       success()
     } catch (error) {

@@ -49,7 +49,7 @@ export const settings = {
     force: env.FORCE_JOB,
     interval: env.CRON_INTERVAL * 1000,
   },
-  senscritique: {
+  sc: {
     url: env.SC_URL,
     sync: env.SC_SYNC,
     syncInterval: env.SC_SYNC_INTERVAL * 1000,
