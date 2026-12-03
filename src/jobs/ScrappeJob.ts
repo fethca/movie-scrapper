@@ -53,7 +53,7 @@ export class ScrappeJob {
       while (offset !== -1 && offset < 9999) {
         this.logger.addMeta({ offset })
         const query = getMoviesQuery({ offset, ...options })
-        const { url } = settings.senscritique
+        const { url } = settings.sc
         const { data } = await request<IRequestSC>(url, { method: 'POST', data: query })
         const movies = data.data.searchProductExplorer.items
         let popularity = 10000 - offset
@@ -176,7 +176,8 @@ export class ScrappeJob {
       let match = pickMatch(movie, previous)
       for (const term of lookupTerms(movie)) {
         if (match) break
-        match = pickMatch(movie, await radarr.tmdbLookup(term))
+        const results = await radarr.tmdbLookup(term)
+        match = pickMatch(movie, results)
       }
       match ||= previous[0]
 
