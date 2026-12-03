@@ -1,5 +1,5 @@
 import { MockedLogger, mockAction } from '@fethcat/logger'
-import { SCAccount, syncSCActivity } from '@fethcat/shared/sc'
+import { SCAccountModel, syncSCActivity } from '@fethcat/shared/sc'
 import { SCJob } from '../../../src/jobs/SCJob.js'
 
 vi.mock('@fethcat/shared/sc', async (importOriginal) => ({
@@ -17,7 +17,7 @@ describe('SCJob', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     const accounts = [{ username: 'aaduduv' }, { username: 'zoe' }]
-    vi.spyOn(SCAccount, 'find').mockReturnValue({ lean: vi.fn().mockResolvedValue(accounts) } as never)
+    vi.spyOn(SCAccountModel, 'find').mockReturnValue({ lean: vi.fn().mockResolvedValue(accounts) } as never)
   })
 
   afterEach(() => {
