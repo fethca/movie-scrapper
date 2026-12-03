@@ -19,6 +19,8 @@ const env = validateEnv({
   RADARR_KEY: str(),
   RADARR_URL: str(),
   SC_URL: str(),
+  SC_SYNC: bool({ default: false }),
+  SC_SYNC_INTERVAL: num({ default: 86400 }),
 })
 
 const instanceId = randomBytes(16).toString('hex')
@@ -49,6 +51,8 @@ export const settings = {
   },
   senscritique: {
     url: env.SC_URL,
+    sync: env.SC_SYNC,
+    syncInterval: env.SC_SYNC_INTERVAL * 1000,
   },
 }
 
@@ -63,6 +67,8 @@ export const messages = [
   'senscritique_parse',
   'senscritique_process_movie',
   'senscritique_scrappe',
+  'senscritique_sync',
+  'senscritique_sync_job',
   'should_update',
   'start_server',
   'tmdb_match',
