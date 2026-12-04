@@ -15,8 +15,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3(vitest@5.1.2)
       '@fethcat/shared':
-        specifier: ^0.0.21
-        version: 0.0.21
+        specifier: ^0.0.22
+        version: 0.0.22
       '@fethcat/store':
         specifier: ^0.0.3
         version: 0.0.3
@@ -496,8 +496,8 @@ packages:
   '@fethcat/prettier-config@1.0.5':
     resolution: {integrity: sha512-CshSPFuocowU50z6Q21ONpf236sFGx+FyyScBR3b4ocBRrSnZTdNnpUXpyVuYvt2IJd2nREqv1Y7PZ47qcjkPg==}
 
-  '@fethcat/shared@0.0.21':
-    resolution: {integrity: sha512-QrFXCsyJPjbnTd1bNWl9Ml41gxNkn61ayLC1onbMx3yLHPfRj5xbjKuOSzW95PY/nIX/dmLM69SaVABz0Qtk7Q==}
+  '@fethcat/shared@0.0.22':
+    resolution: {integrity: sha512-0GXYOYDNwEIqPcrak89LbHAKOimxFVZLDSL65mYuZMXqCKsQ1cS4jcA+VCxhleKGutpH5LrIa9RzJBrnK1m4EA==}
     engines: {node: '>=24'}
 
   '@fethcat/store@0.0.3':
@@ -3086,7 +3086,7 @@ snapshots:
 
   '@fethcat/prettier-config@1.0.5': {}
 
-  '@fethcat/shared@0.0.21':
+  '@fethcat/shared@0.0.22':
     dependencies:
       fuse.js: 7.5.0
       lodash.get: 4.4.2
